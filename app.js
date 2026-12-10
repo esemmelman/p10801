@@ -68,19 +68,29 @@ const card = document.querySelector("#card");
 const word = document.querySelector("#word");
 const hint = document.querySelector("#hint");
 const progress = document.querySelector("#progress");
+const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let deck;
 let index;
 let revealed;
+let fade;
+
+function showWord() {
+  word.lang = revealed ? "en" : "es";
+  word.textContent = deck[index][revealed ? 1 : 0];
+  hint.textContent = revealed ? "Click to see Spanish" : "Click to reveal English";
+}
 
 function showSpanish() {
+  fade?.cancel();
+  fade = null;
   revealed = false;
-  word.lang = "es";
-  word.textContent = deck[index][0];
-  hint.textContent = "Click to reveal English";
-  card.classList.remove("revealed");
+  showWord();
   progress.textContent = `${index + 1} / ${deck.length}`;
-  next.textContent = index === deck.length - 1 ? "Shuffle and restart" : "Next card →";
+  previous.disabled = index === 0;
+  next.title = index === deck.length - 1 ? "Shuffle and restart" : "Next card";
+  next.setAttribute("aria-label", next.title);
 }
 
 function startRound() {
@@ -93,12 +103,37 @@ function startRound() {
   showSpanish();
 }
 
-card.addEventListener("click", () => {
+card.addEventListener("click", async () => {
+  if (fade) return;
+
+  const animate = !reducedMotion.matches;
+  if (animate) {
+    const fadeOut = word.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 150,
+      fill: "forwards"
+    });
+    fade = fadeOut;
+    await fadeOut.finished.catch(() => {});
+    if (fade !== fadeOut) return;
+    fadeOut.cancel();
+  }
+
   revealed = !revealed;
-  word.lang = revealed ? "en" : "es";
-  word.textContent = deck[index][revealed ? 1 : 0];
-  hint.textContent = revealed ? "Click to see Spanish" : "Click to reveal English";
-  card.classList.toggle("revealed", revealed);
+  showWord();
+
+  if (animate) {
+    const fadeIn = word.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+    fade = fadeIn;
+    await fadeIn.finished.catch(() => {});
+    if (fade !== fadeIn) return;
+  }
+  fade = null;
+});
+
+previous.addEventListener("click", () => {
+  index--;
+  showSpanish();
+  card.focus();
 });
 
 next.addEventListener("click", () => {
