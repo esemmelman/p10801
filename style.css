@@ -9,7 +9,7 @@
 body { margin: 0; }
 
 main {
-  max-width: 66rem;
+  max-width: 80rem;
   margin-inline: auto;
   padding: clamp(1rem, 4vw, 3rem);
 }
@@ -35,7 +35,7 @@ button:focus-visible { outline: 3px solid #9b4708; outline-offset: 5px; }
 }
 
 #word {
-  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-size: clamp(2rem, 8vw, 6rem);
   font-weight: 750;
   letter-spacing: -.04em;
   line-height: 1.07;
@@ -43,28 +43,31 @@ button:focus-visible { outline: 3px solid #9b4708; outline-offset: 5px; }
   text-wrap: balance;
 }
 
-.controls {
-  display: flex;
-  justify-content: space-between;
+.card-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
-  margin-top: 1.75rem;
+  gap: clamp(.375rem, 2vw, 1.5rem);
 }
 
-#progress { font-variant-numeric: tabular-nums; }
+#progress {
+  margin: 1.75rem 0 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 
-.controls button {
+.card-row button:not(#card) {
   border: 0;
   border-radius: .75rem;
-  min-width: 5rem;
-  min-height: 4.5rem;
-  padding: .25rem .75rem;
+  width: clamp(2.75rem, 7vw, 5rem);
+  height: clamp(3rem, 7vw, 4.5rem);
+  padding: 0;
   background: #184b41;
   color: #fff;
-  font-size: 3rem;
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1;
   font-weight: 650;
 }
 
-.controls button:hover:enabled { background: #246457; }
-.controls button:disabled { opacity: .4; cursor: default; }
+.card-row button:not(#card):hover:enabled { background: #246457; }
+.card-row button:disabled { opacity: .4; cursor: default; }
