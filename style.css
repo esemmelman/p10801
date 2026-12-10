@@ -23,9 +23,7 @@ button:focus-visible { outline: 3px solid #9b4708; outline-offset: 5px; }
 
 #card {
   display: grid;
-  grid-template-rows: 1fr auto;
   align-items: center;
-  gap: 1.5rem;
   width: 100%;
   min-height: clamp(21rem, 53vh, 33rem);
   padding: clamp(1rem, 4vw, 3rem);
@@ -44,8 +42,6 @@ button:focus-visible { outline: 3px solid #9b4708; outline-offset: 5px; }
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-
-#hint { font-size: 1rem; }
 
 .controls {
   display: flex;

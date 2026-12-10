@@ -66,7 +66,6 @@ const vocabulary = [
 
 const card = document.querySelector("#card");
 const word = document.querySelector("#word");
-const hint = document.querySelector("#hint");
 const progress = document.querySelector("#progress");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
@@ -79,7 +78,6 @@ let fade;
 function showWord() {
   word.lang = revealed ? "en" : "es";
   word.textContent = deck[index][revealed ? 1 : 0];
-  hint.textContent = revealed ? "Click to see Spanish" : "Click to reveal English";
 }
 
 function showSpanish() {
